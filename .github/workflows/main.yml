@@ -1,0 +1,14 @@
+yaml
+name: Build Windows
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-i686 make
+      - run: make newflasher.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: newflasher-win
+          path: newflasher.exe
