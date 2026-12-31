@@ -10,9 +10,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: msys2/setup-msys2@v2
         with:
-          msystem: MINGW32
+          msystem: MINGW64
           update: true
-          install: mingw-w64-i686-gcc mingw-w64-i686-zlib mingw-w64-i686-expat make
+          install: mingw-w64-x86_64-gcc mingw-w64-x86_64-zlib mingw-w64-x86_64-expat make
       - name: Build newflasher.exe
         run: gcc -O2 -Wall -D_FILE_OFFSET_BITS=64 *.c -o newflasher.exe -lz -lexpat -lsetupapi -lws2_32 -static
       - uses: actions/upload-artifact@v4
