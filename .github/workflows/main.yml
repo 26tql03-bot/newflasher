@@ -1,13 +1,20 @@
 yaml
 name: Build Windows
-on: [workflow_dispatch]
+on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-i686 make
-      - run: make newflasher.exe
+      - name: Install MinGW and libraries
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-mingw-w64-i686 g++-mingw-w64-i686 libz-mingw-w64-dev wget make
+          wget https://github.com
+          tar -xzf expat-2.6.2.tar.gz
+          cd expat-2.6.2 && ./configure --host=i686-w64-mingw32 --prefix=/usr/i686-w64-mingw32 --enable-static --disable-shared && make && sudo make install
+      - name: Build newflasher.exe
+        run: i686-w64-mingw32-gcc -O2 -Wall -D_FILE_OFFSET_BITS=64 *.c -o newflasher.exe -lz -lexpat -lsetupapi -lws2_32 -static
       - uses: actions/upload-artifact@v4
         with:
           name: newflasher-win
